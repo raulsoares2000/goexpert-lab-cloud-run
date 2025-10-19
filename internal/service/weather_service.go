@@ -14,7 +14,7 @@ import (
 // Usamos tags `json:"..."` para mapear os campos do JSON para os campos da nossa struct.
 type ViaCEPResponse struct {
 	Localidade string `json:"localidade"`
-	Erro       bool   `json:"erro"` // ViaCEP retorna {"erro": true} para CEPs não encontrados
+	Erro       string `json:"erro"` // ViaCEP retorna {"erro": true} para CEPs não encontrados
 }
 
 // WeatherAPIResponse é a estrutura para decodificar a resposta da WeatherAPI.
@@ -60,7 +60,7 @@ func GetLocationByCEP(cep string) (string, error) {
 	}
 
 	// 5. Verifica se o CEP não foi encontrado (conforme a resposta da ViaCEP)
-	if viaCEPData.Erro {
+	if viaCEPData.Erro == "true" {
 		return "", errors.New("can not find zipcode")
 	}
 
